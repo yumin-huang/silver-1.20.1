@@ -1,31 +1,67 @@
-# Silver Economy 🪙
+# Silver Economy
 
-![Minecraft Version](https://img.shields.io/badge/Minecraft-1.20.1-brightgreen)
-![Forge Version](https://img.shields.io/badge/Forge-47.4.10-blue)
-![License](https://img.shields.io/badge/License-All%20Rights%20Reserved-red)
+A Minecraft Forge mod that adds silver as a currency: ore to mine, ingots to smelt and coins to trade with.
 
-A Minecraft Forge mod, by Yumin, that adds Silver Ore and Silver Coins to Minecraft, introducing a lightweight and flexible economy system for player trading and financial transactions.
+For Minecraft 1.20.1 and Forge 47.
 
-## 📖 Story & Background
+## Installation
 
-Around October during the first semester of my freshman year in university, my existing Minecraft server reached a point where we needed a dedicated medium for in-game trading and financial transactions.
+1. Download the ready-made `.jar` file from the [latest release](https://github.com/yumin-huang/silver-1.20.1/releases/latest). There is nothing to build.
+2. Put it in the `mods` folder.
+3. On a multiplayer server, install it on both the server and every client.
 
-However, since our server allowed the use of X-ray mods, relying on standard vanilla ores for currency led to heavy inflation. Furthermore, vanilla ores already had practical crafting uses, making them unsuitable as a pure economic tool. To address this issue, I created this mod by following online tutorials and integrating my own design ideas.
+Silver only appears in chunks generated after the mod is installed.
 
-Currently, as the server has transitioned into Creative mode, active development for this mod is temporarily paused. If I host a Survival server again in the future, I may continue updating and expanding this project.
+## Items
 
-## ✨ Features
+Silver has no use other than as money. It cannot be made into tools or armor.
 
-- ⛏️ **New Ores**: Generates **Silver Ore** and **Deepslate Silver Ore** naturally underground.
-- 🔥 **Smelting Support**: Refine raw silver ores into **Silver Ingots** using a standard Furnace or Blast Furnace.
-- 🪙 **Currency & Storage Blocks**:
-  - Craft **Silver Coins** from Silver Ingots to use as a lightweight currency for player trade.
-  - Compact Silver Ingots into **Silver Blocks** for easier resource storage and building.
+| From | To | How |
+|---|---|---|
+| 1 raw silver | 1 silver ingot | Furnace (200 ticks) or blast furnace (100 ticks), 1.0 XP |
+| 1 silver ingot | 8 silver coins | Crafting |
+| 8 silver coins | 1 silver ingot | Crafting |
+| 9 silver ingots | 1 silver block | Crafting |
+| 1 silver block | 9 silver ingots | Crafting |
 
-## 🛠️ Development & Attribution
+Mining the ore takes a diamond pickaxe or better and drops 1 raw silver. Silk Touch drops the ore itself, and Fortune has no effect.
 
-- **Concept, Design & Logic**: Yumin
-- **Development Method**: Hand-coded based on community tutorials and custom implementation (with minimal AI assistance used solely for clarifying specific Minecraft vanilla parameters).
+## Ore generation
 
----
-*Created and maintained by Yumin.*
+| Setting | Default |
+|---|---|
+| Biomes | All Overworld biomes (`#minecraft:is_overworld`) |
+| Height distribution | Triangular, Y -58 to -8, peak at Y -33 |
+| Attempts per chunk | 3 |
+| Vein size | 3 |
+| Air exposure discard chance | 0.95 |
+| Replaces | `#minecraft:stone_ore_replaceables` and `#minecraft:deepslate_ore_replaceables` |
+
+Vein size is the same setting vanilla ores use, not an exact number of blocks. With the default values, a test in solid deepslate gave about 1.4 ore blocks per chunk. At these heights almost all of it is deepslate silver ore.
+
+## Configuration
+
+The file is `config/silver-common.toml`, created the first time the game starts. On a multiplayer server, only the server's file is used. Changes only affect newly generated chunks.
+
+| Option | Default | Range | Meaning |
+|---|---|---|---|
+| `enabled` | `true` | | Generate silver ore |
+| `veinsPerChunk` | `3` | 0–256 | Attempts per chunk |
+| `veinSize` | `3` | 1–64 | Vein size |
+| `minY` | `-58` | -2032–2031 | Lowest height |
+| `maxY` | `-8` | -2032–2031 | Highest height |
+| `airExposureDiscardChance` | `0.95` | 0.0–1.0 | Chance to skip an ore block that touches air |
+
+## Changelog
+
+What changed in each version is listed in [CHANGELOG.md](CHANGELOG.md).
+
+## For developers
+
+Only needed if you want to change the code. To play, use the download above.
+
+With JDK 17 installed, run `./gradlew build`. The `.jar` file is saved in `build/libs`.
+
+## License
+
+You may download this mod and use it in your own games and servers. All other rights reserved.
