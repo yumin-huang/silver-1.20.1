@@ -28,8 +28,9 @@ public class ModConfiguredFeatures {
                 OreConfiguration.target(deepslateReplaceable, ModBlocks.DEEPSLATE_SILVER_ORE.get().defaultBlockState())
         );
 
+        // SilverOreFeature replaces the size and discard chance with the values from the config file
         OreConfiguration cfg = new OreConfiguration(overworldSilverOres, 3, 0.95f);
-        register(context, OVERWORLD_SILVER_ORE_KEY, Feature.ORE, cfg);
+        register(context, OVERWORLD_SILVER_ORE_KEY, ModFeatures.SILVER_ORE.get(), cfg);
     }
 
 
